@@ -1,0 +1,1 @@
+{"version":3,"file":"responseFormatter.d.ts","sourceRoot":"","sources":["../../src/middleware/responseFormatter.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,YAAY,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,SAAS,CAAC;AAU1D,iBAAS,iBAAiB,CAAC,GAAG,EAAE,OAAO,EAAE,GAAG,EAAE,QAAQ,EAAE,IAAI,EAAE,YAAY,QAiBzE;AAED,eAAe,iBAAiB,CAAC"}

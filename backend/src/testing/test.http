@@ -1,0 +1,21 @@
+GET http://localhost:5006/damn
+
+POST http://localhost:5006/auth/login
+Content-Type: application/json
+{
+    "name": "Kent",
+    "password": "damn1234",
+    "role": "student"
+}
+
+GET http://localhost:5006/books
+
+
+
+# POST http://localhost:5006/auth/createUser
+# Content-Type: application/json
+# {
+#     "name": "Admin",
+#     "password": "damn1234",
+#     "role": "admin"
+# }
