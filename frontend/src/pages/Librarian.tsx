@@ -13,12 +13,20 @@ import {
 	TrendingUp,
 	Clock,
 	CheckCircle2,
-
 	Search,
 	BookMarked,
 	DollarSign,
 	Layers,
 	LogOut,
+	BookPlus,
+	Pencil,
+	Trash2,
+	Plus,
+	X,
+	Hash,
+	Tag,
+	User,
+	Library,
 } from "lucide-react";
 
 import {
@@ -62,6 +70,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Loan = {
@@ -82,7 +97,41 @@ type Student = {
 	avatar: string;
 	course: string;
 };
-type NavPage = "dashboard" | "students" | "reservations" | "fines" | "reports";
+type Book = {
+	id: string;
+	title: string;
+	author: string;
+	isbn: string;
+	category: string;
+	copies: number;
+	available: number;
+	addedDate: string;
+};
+type Reservation = {
+	id: string;
+	studentId: string;
+	book: string;
+	requestDate: string;
+	status: "pending" | "ready" | "cancelled";
+	pickup: string;
+};
+type RoomReservation = {
+	id: string;
+	studentId: string;
+	room: string;
+	date: string;
+	startTime: string;
+	endTime: string;
+	status: "confirmed" | "pending" | "cancelled";
+	purpose: string;
+};
+type NavPage =
+	| "dashboard"
+	| "students"
+	| "reservations"
+	| "fines"
+	| "reports"
+	| "books";
 
 // ─── Seed Data ────────────────────────────────────────────────────────────────
 const STUDENTS: Student[] = [
@@ -210,7 +259,105 @@ const INITIAL_LOANS: Loan[] = [
 	},
 ];
 
-const RESERVATIONS = [
+const INITIAL_BOOKS: Book[] = [
+	{
+		id: "B001",
+		title: "Introduction to Algorithms",
+		author: "Cormen, Leiserson, Rivest",
+		isbn: "978-0262033848",
+		category: "Computer Science",
+		copies: 4,
+		available: 2,
+		addedDate: "2023-01-15",
+	},
+	{
+		id: "B002",
+		title: "Organic Chemistry Vol. 3",
+		author: "Paula Bruice",
+		isbn: "978-0134042282",
+		category: "Chemistry",
+		copies: 3,
+		available: 1,
+		addedDate: "2023-02-10",
+	},
+	{
+		id: "B003",
+		title: "Principles of Economics",
+		author: "N. Gregory Mankiw",
+		isbn: "978-0357038314",
+		category: "Economics",
+		copies: 5,
+		available: 3,
+		addedDate: "2023-01-20",
+	},
+	{
+		id: "B004",
+		title: "World History: A Global Perspective",
+		author: "Peter Stearns",
+		isbn: "978-0321432131",
+		category: "History",
+		copies: 2,
+		available: 0,
+		addedDate: "2023-03-05",
+	},
+	{
+		id: "B005",
+		title: "Data Structures and Algorithms",
+		author: "Michael Goodrich",
+		isbn: "978-1118771334",
+		category: "Computer Science",
+		copies: 6,
+		available: 4,
+		addedDate: "2023-01-28",
+	},
+	{
+		id: "B006",
+		title: "Calculus: Early Transcendentals",
+		author: "James Stewart",
+		isbn: "978-1285741550",
+		category: "Mathematics",
+		copies: 4,
+		available: 2,
+		addedDate: "2023-04-12",
+	},
+	{
+		id: "B007",
+		title: "Noli Me Tangere",
+		author: "José Rizal",
+		isbn: "978-9712720086",
+		category: "Literature",
+		copies: 8,
+		available: 7,
+		addedDate: "2023-01-05",
+	},
+	{
+		id: "B008",
+		title: "Sapiens: A Brief History",
+		author: "Yuval Noah Harari",
+		isbn: "978-0062316097",
+		category: "History",
+		copies: 3,
+		available: 2,
+		addedDate: "2023-05-18",
+	},
+];
+
+const BOOK_CATEGORIES = [
+	"Computer Science",
+	"Chemistry",
+	"Economics",
+	"History",
+	"Mathematics",
+	"Literature",
+	"Physics",
+	"Psychology",
+	"Engineering",
+	"Business",
+	"Arts",
+	"Other",
+];
+
+const INITIAL_RESERVATIONS: Reservation[] = [
 	{
 		id: "R001",
 		studentId: "S003",
@@ -251,6 +398,80 @@ const RESERVATIONS = [
 		status: "ready",
 		pickup: "2025-05-24",
 	},
+];
+
+const INITIAL_ROOM_RESERVATIONS: RoomReservation[] = [
+	{
+		id: "RR001",
+		studentId: "S001",
+		room: "Study Room A",
+		date: "2025-05-25",
+		startTime: "09:00",
+		endTime: "11:00",
+		status: "confirmed",
+		purpose: "Group Study - CS101",
+	},
+	{
+		id: "RR002",
+		studentId: "S003",
+		room: "Study Room B",
+		date: "2025-05-25",
+		startTime: "13:00",
+		endTime: "15:00",
+		status: "confirmed",
+		purpose: "Thesis Research",
+	},
+	{
+		id: "RR003",
+		studentId: "S005",
+		room: "Discussion Room 1",
+		date: "2025-05-26",
+		startTime: "10:00",
+		endTime: "12:00",
+		status: "pending",
+		purpose: "Project Meeting",
+	},
+	{
+		id: "RR004",
+		studentId: "S002",
+		room: "Study Room C",
+		date: "2025-05-26",
+		startTime: "14:00",
+		endTime: "16:00",
+		status: "confirmed",
+		purpose: "Exam Review",
+	},
+	{
+		id: "RR005",
+		studentId: "S004",
+		room: "Media Room",
+		date: "2025-05-27",
+		startTime: "09:00",
+		endTime: "10:00",
+		status: "pending",
+		purpose: "Presentation Practice",
+	},
+	{
+		id: "RR006",
+		studentId: "S006",
+		room: "Discussion Room 2",
+		date: "2025-05-27",
+		startTime: "15:00",
+		endTime: "17:00",
+		status: "cancelled",
+		purpose: "Study Group",
+	},
+];
+
+const ROOMS = [
+	"Study Room A",
+	"Study Room B",
+	"Study Room C",
+	"Discussion Room 1",
+	"Discussion Room 2",
+	"Media Room",
+	"Computer Lab 1",
+	"Quiet Reading Room",
 ];
 
 const ACTIVITY = [
@@ -452,6 +673,7 @@ function StatusBadge({ status }: { status: string }) {
 		pending: "bg-amber-100 text-amber-700 border-amber-200",
 		ready: "bg-emerald-100 text-emerald-700 border-emerald-200",
 		cancelled: "bg-red-100 text-red-700 border-red-200",
+		confirmed: "bg-blue-100 text-blue-700 border-blue-200",
 		overdue: "bg-red-100 text-red-700 border-red-200",
 		paid: "bg-emerald-100 text-emerald-700 border-emerald-200",
 		notified: "bg-amber-100 text-amber-700 border-amber-200",
@@ -459,6 +681,8 @@ function StatusBadge({ status }: { status: string }) {
 		checkout: "bg-blue-100 text-blue-700 border-blue-200",
 		fine: "bg-red-100 text-red-700 border-red-200",
 		hold: "bg-purple-100 text-purple-700 border-purple-200",
+		available: "bg-emerald-100 text-emerald-700 border-emerald-200",
+		unavailable: "bg-red-100 text-red-700 border-red-200",
 	};
 	return (
 		<span
@@ -469,21 +693,22 @@ function StatusBadge({ status }: { status: string }) {
 	);
 }
 
-// ─── Pages ────────────────────────────────────────────────────────────────────
+// ─── Toast ────────────────────────────────────────────────────────────────────
+function Toast({ message }: { message: string }) {
+	return (
+		<div className="fixed bottom-6 right-6 bg-gray-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg z-50 animate-in slide-in-from-bottom-2">
+			{message}
+		</div>
+	);
+}
 
-function DashboardPage({
-	loans,
-	
-}: {
-	loans: Loan[];
-	students: Student[];
-}) {
+// ─── Pages ────────────────────────────────────────────────────────────────────
+function DashboardPage({ loans }: { loans: Loan[] }) {
 	const overdue = loans.filter((l) => l.overdueDays > 0 && !l.returnDate);
 	const active = loans.filter((l) => !l.returnDate);
 	const pendingFines = loans
 		.filter((l) => l.fine > 0 && !l.finePaid)
 		.reduce((a, b) => a + b.fine, 0);
-	
 
 	const stats = [
 		{
@@ -535,7 +760,6 @@ function DashboardPage({
 
 	return (
 		<div className="space-y-6">
-			{/* Stat cards */}
 			<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
 				{stats.map((s) => {
 					const Icon = s.icon;
@@ -570,8 +794,6 @@ function DashboardPage({
 					);
 				})}
 			</div>
-
-			{/* Charts */}
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 				<Card className="border border-border shadow-none">
 					<CardHeader className="pb-2">
@@ -614,8 +836,6 @@ function DashboardPage({
 					</CardContent>
 				</Card>
 			</div>
-
-			{/* Recent Activity */}
 			<Card className="border border-border shadow-none">
 				<CardHeader className="pb-2">
 					<CardTitle className="text-sm font-semibold">
@@ -766,89 +986,1069 @@ function StudentsPage({
 	);
 }
 
-function ReservationsPage({ students }: { students: Student[] }) {
-	const getStudent = (id: string) => students.find((s) => s.id === id);
+// ─── Books Page ───────────────────────────────────────────────────────────────
+const EMPTY_BOOK: Omit<Book, "id" | "addedDate"> = {
+	title: "",
+	author: "",
+	isbn: "",
+	category: "",
+	copies: 1,
+	available: 1,
+};
+
+function BooksPage() {
+	const [books, setBooks] = useState<Book[]>(INITIAL_BOOKS);
+	const [search, setSearch] = useState("");
+	const [categoryFilter, setCategoryFilter] = useState("all");
+	const [modal, setModal] = useState<"add" | "edit" | "delete" | null>(null);
+	const [selected, setSelected] = useState<Book | null>(null);
+	const [form, setForm] =
+		useState<Omit<Book, "id" | "addedDate">>(EMPTY_BOOK);
+	const [toast, setToast] = useState<string | null>(null);
+
+	const showToast = (msg: string) => {
+		setToast(msg);
+		setTimeout(() => setToast(null), 3000);
+	};
+
+	const filtered = books.filter((b) => {
+		const matchSearch =
+			b.title.toLowerCase().includes(search.toLowerCase()) ||
+			b.author.toLowerCase().includes(search.toLowerCase()) ||
+			b.isbn.includes(search);
+		const matchCat =
+			categoryFilter === "all" || b.category === categoryFilter;
+		return matchSearch && matchCat;
+	});
+
+	const openAdd = () => {
+		setForm(EMPTY_BOOK);
+		setModal("add");
+	};
+	const openEdit = (b: Book) => {
+		setSelected(b);
+		setForm({
+			title: b.title,
+			author: b.author,
+			isbn: b.isbn,
+			category: b.category,
+			copies: b.copies,
+			available: b.available,
+		});
+		setModal("edit");
+	};
+	const openDelete = (b: Book) => {
+		setSelected(b);
+		setModal("delete");
+	};
+
+	const handleAdd = () => {
+		if (!form.title || !form.author) return;
+		const newBook: Book = {
+			...form,
+			id: `B${String(books.length + 1).padStart(3, "0")}`,
+			addedDate: new Date().toISOString().slice(0, 10),
+		};
+		setBooks([...books, newBook]);
+		setModal(null);
+		showToast(`"${form.title}" added to the catalog`);
+	};
+	const handleEdit = () => {
+		if (!selected || !form.title || !form.author) return;
+		setBooks(
+			books.map((b) => (b.id === selected.id ? { ...b, ...form } : b)),
+		);
+		setModal(null);
+		showToast(`"${form.title}" updated successfully`);
+	};
+	const handleDelete = () => {
+		if (!selected) return;
+		setBooks(books.filter((b) => b.id !== selected.id));
+		setModal(null);
+		showToast(`"${selected.title}" removed from catalog`);
+	};
+
+	const categories = [...new Set(books.map((b) => b.category))];
+
 	return (
 		<div className="space-y-4">
-			<div className="flex items-center gap-3">
-				<Badge
-					variant="outline"
-					className="text-xs text-amber-600 border-amber-200 bg-amber-50"
-				>
-					{RESERVATIONS.filter((r) => r.status === "pending").length}{" "}
-					pending
-				</Badge>
-				<Badge
-					variant="outline"
-					className="text-xs text-emerald-600 border-emerald-200 bg-emerald-50"
-				>
-					{RESERVATIONS.filter((r) => r.status === "ready").length}{" "}
-					ready for pickup
-				</Badge>
+			{/* Summary cards */}
+			<div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+				{[
+					{
+						label: "Total Titles",
+						value: books.length,
+						icon: Library,
+						color: "border-l-blue-500 text-blue-600 bg-blue-50",
+					},
+					{
+						label: "Total Copies",
+						value: books.reduce((a, b) => a + b.copies, 0),
+						icon: BookOpen,
+						color: "border-l-purple-500 text-purple-600 bg-purple-50",
+					},
+					{
+						label: "Available Now",
+						value: books.reduce((a, b) => a + b.available, 0),
+						icon: CheckCircle2,
+						color: "border-l-emerald-500 text-emerald-600 bg-emerald-50",
+					},
+					{
+						label: "Checked Out",
+						value: books.reduce(
+							(a, b) => a + (b.copies - b.available),
+							0,
+						),
+						icon: BookMarked,
+						color: "border-l-amber-500 text-amber-600 bg-amber-50",
+					},
+				].map((s) => {
+					const Icon = s.icon;
+					const [border, textColor, bgColor] = s.color.split(" ");
+					return (
+						<Card
+							key={s.label}
+							className={`border border-border border-l-4 ${border} shadow-none`}
+						>
+							<CardContent className="p-4">
+								<div className="flex items-start justify-between gap-2">
+									<div>
+										<p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+											{s.label}
+										</p>
+										<p className="text-2xl font-bold text-foreground">
+											{s.value}
+										</p>
+									</div>
+									<div
+										className={`p-1.5 rounded-lg ${bgColor}`}
+									>
+										<Icon
+											className={`w-4 h-4 ${textColor}`}
+										/>
+									</div>
+								</div>
+							</CardContent>
+						</Card>
+					);
+				})}
 			</div>
+
+			{/* Toolbar */}
+			<div className="flex items-center gap-3 flex-wrap">
+				<div className="relative flex-1 max-w-xs">
+					<Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+					<Input
+						placeholder="Search title, author, ISBN..."
+						className="pl-8 h-9"
+						value={search}
+						onChange={(e) => setSearch(e.target.value)}
+					/>
+				</div>
+				<Select
+					value={categoryFilter}
+					onValueChange={setCategoryFilter}
+				>
+					<SelectTrigger className="h-9 w-44">
+						<SelectValue placeholder="All categories" />
+					</SelectTrigger>
+					<SelectContent>
+						<SelectItem value="all">All categories</SelectItem>
+						{categories.map((c) => (
+							<SelectItem key={c} value={c}>
+								{c}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+				<Badge variant="outline" className="text-xs">
+					{filtered.length} books
+				</Badge>
+				<div className="ml-auto">
+					<Button
+						size="sm"
+						className="h-9 bg-gray-900 hover:bg-gray-800 text-white gap-1.5"
+						onClick={openAdd}
+					>
+						<Plus className="w-4 h-4" /> Add Book
+					</Button>
+				</div>
+			</div>
+
+			{/* Table */}
 			<Card className="border border-border shadow-none">
 				<Table>
 					<TableHeader>
 						<TableRow className="bg-muted/40">
 							<TableHead className="text-xs font-semibold uppercase tracking-wide">
-								Student
+								Title & Author
 							</TableHead>
 							<TableHead className="text-xs font-semibold uppercase tracking-wide">
-								Book
+								ISBN
 							</TableHead>
 							<TableHead className="text-xs font-semibold uppercase tracking-wide">
-								Request Date
+								Category
 							</TableHead>
 							<TableHead className="text-xs font-semibold uppercase tracking-wide">
-								Pickup By
+								Copies
+							</TableHead>
+							<TableHead className="text-xs font-semibold uppercase tracking-wide">
+								Available
 							</TableHead>
 							<TableHead className="text-xs font-semibold uppercase tracking-wide">
 								Status
 							</TableHead>
+							<TableHead className="text-xs font-semibold uppercase tracking-wide">
+								Actions
+							</TableHead>
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{RESERVATIONS.map((r) => {
-							const st = getStudent(r.studentId);
-							return (
-								<TableRow
-									key={r.id}
-									className="hover:bg-muted/30"
-								>
-									<TableCell>
-										<div className="flex items-center gap-2.5">
-											<Avatar
-												initials={st?.avatar ?? "??"}
-												color="purple"
-											/>
-											<div>
-												<p className="text-sm font-semibold text-foreground">
-													{st?.name}
-												</p>
-												<p className="text-xs text-muted-foreground">
-													{st?.id}
-												</p>
-											</div>
+						{filtered.map((book) => (
+							<TableRow
+								key={book.id}
+								className="hover:bg-muted/30"
+							>
+								<TableCell>
+									<div className="flex items-center gap-2.5">
+										<div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center shrink-0">
+											<BookOpen className="w-4 h-4 text-gray-500" />
 										</div>
-									</TableCell>
-									<TableCell className="text-sm text-muted-foreground max-w-[180px] truncate">
-										{r.book}
-									</TableCell>
-									<TableCell className="text-sm text-muted-foreground">
-										{r.requestDate}
-									</TableCell>
-									<TableCell className="text-sm font-medium">
-										{r.pickup}
-									</TableCell>
-									<TableCell>
-										<StatusBadge status={r.status} />
-									</TableCell>
-								</TableRow>
-							);
-						})}
+										<div>
+											<p className="text-sm font-semibold text-foreground max-w-[200px] truncate">
+												{book.title}
+											</p>
+											<p className="text-xs text-muted-foreground">
+												{book.author}
+											</p>
+										</div>
+									</div>
+								</TableCell>
+								<TableCell className="text-xs text-muted-foreground font-mono">
+									{book.isbn}
+								</TableCell>
+								<TableCell>
+									<span className="text-xs bg-muted px-2 py-0.5 rounded-full font-medium">
+										{book.category}
+									</span>
+								</TableCell>
+								<TableCell className="text-sm font-semibold">
+									{book.copies}
+								</TableCell>
+								<TableCell>
+									<span
+										className={`text-sm font-bold ${book.available === 0 ? "text-red-600" : "text-emerald-600"}`}
+									>
+										{book.available}
+									</span>
+								</TableCell>
+								<TableCell>
+									<StatusBadge
+										status={
+											book.available > 0
+												? "available"
+												: "unavailable"
+										}
+									/>
+								</TableCell>
+								<TableCell>
+									<div className="flex gap-1.5">
+										<Button
+											size="sm"
+											variant="outline"
+											className="h-7 w-7 p-0 border-blue-200 text-blue-700 hover:bg-blue-50"
+											onClick={() => openEdit(book)}
+										>
+											<Pencil className="w-3.5 h-3.5" />
+										</Button>
+										<Button
+											size="sm"
+											variant="outline"
+											className="h-7 w-7 p-0 border-red-200 text-red-600 hover:bg-red-50"
+											onClick={() => openDelete(book)}
+										>
+											<Trash2 className="w-3.5 h-3.5" />
+										</Button>
+									</div>
+								</TableCell>
+							</TableRow>
+						))}
 					</TableBody>
 				</Table>
 			</Card>
+
+			{/* Add / Edit Modal */}
+			<Dialog
+				open={modal === "add" || modal === "edit"}
+				onOpenChange={(o) => !o && setModal(null)}
+			>
+				<DialogContent className="sm:max-w-lg">
+					<DialogHeader>
+						<DialogTitle className="flex items-center gap-2">
+							<BookPlus className="w-5 h-5 text-gray-700" />
+							{modal === "add" ? "Add New Book" : "Edit Book"}
+						</DialogTitle>
+					</DialogHeader>
+					<div className="space-y-4">
+						<div className="grid grid-cols-1 gap-3">
+							<div className="space-y-1.5">
+								<Label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+									<BookOpen className="w-3 h-3" />
+									Title *
+								</Label>
+								<Input
+									value={form.title}
+									onChange={(e) =>
+										setForm({
+											...form,
+											title: e.target.value,
+										})
+									}
+									placeholder="Book title"
+									className="h-9"
+								/>
+							</div>
+							<div className="space-y-1.5">
+								<Label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+									<User className="w-3 h-3" />
+									Author *
+								</Label>
+								<Input
+									value={form.author}
+									onChange={(e) =>
+										setForm({
+											...form,
+											author: e.target.value,
+										})
+									}
+									placeholder="Author name(s)"
+									className="h-9"
+								/>
+							</div>
+							<div className="grid grid-cols-2 gap-3">
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+										<Hash className="w-3 h-3" />
+										ISBN
+									</Label>
+									<Input
+										value={form.isbn}
+										onChange={(e) =>
+											setForm({
+												...form,
+												isbn: e.target.value,
+											})
+										}
+										placeholder="978-..."
+										className="h-9 font-mono text-sm"
+									/>
+								</div>
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground flex items-center gap-1.5">
+										<Tag className="w-3 h-3" />
+										Category
+									</Label>
+									<Select
+										value={form.category}
+										onValueChange={(v) =>
+											setForm({ ...form, category: v })
+										}
+									>
+										<SelectTrigger className="h-9">
+											<SelectValue placeholder="Select..." />
+										</SelectTrigger>
+										<SelectContent>
+											{BOOK_CATEGORIES.map((c) => (
+												<SelectItem key={c} value={c}>
+													{c}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+								</div>
+							</div>
+							<div className="grid grid-cols-2 gap-3">
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground">
+										Total Copies
+									</Label>
+									<Input
+										type="number"
+										min={1}
+										value={form.copies}
+										onChange={(e) =>
+											setForm({
+												...form,
+												copies:
+													parseInt(e.target.value) ||
+													1,
+											})
+										}
+										className="h-9"
+									/>
+								</div>
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground">
+										Available Copies
+									</Label>
+									<Input
+										type="number"
+										min={0}
+										max={form.copies}
+										value={form.available}
+										onChange={(e) =>
+											setForm({
+												...form,
+												available:
+													parseInt(e.target.value) ||
+													0,
+											})
+										}
+										className="h-9"
+									/>
+								</div>
+							</div>
+						</div>
+					</div>
+					<DialogFooter className="gap-2">
+						<Button
+							variant="outline"
+							onClick={() => setModal(null)}
+						>
+							Cancel
+						</Button>
+						<Button
+							className="bg-gray-900 hover:bg-gray-800 text-white"
+							onClick={modal === "add" ? handleAdd : handleEdit}
+						>
+							{modal === "add" ? "Add Book" : "Save Changes"}
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+
+			{/* Delete Modal */}
+			<Dialog
+				open={modal === "delete"}
+				onOpenChange={(o) => !o && setModal(null)}
+			>
+				<DialogContent className="sm:max-w-md">
+					<DialogHeader>
+						<DialogTitle className="flex items-center gap-2">
+							<Trash2 className="w-5 h-5 text-red-500" /> Remove
+							Book
+						</DialogTitle>
+					</DialogHeader>
+					{selected && (
+						<div className="space-y-3">
+							<div className="rounded-lg bg-red-50 border border-red-200 p-3">
+								<p className="text-sm font-semibold text-red-800">
+									{selected.title}
+								</p>
+								<p className="text-xs text-red-600 mt-0.5">
+									{selected.author} · {selected.copies} copies
+								</p>
+							</div>
+							<p className="text-sm text-muted-foreground">
+								This will permanently remove the book from the
+								catalog. This action cannot be undone.
+							</p>
+						</div>
+					)}
+					<DialogFooter className="gap-2">
+						<Button
+							variant="outline"
+							onClick={() => setModal(null)}
+						>
+							Cancel
+						</Button>
+						<Button
+							className="bg-red-600 hover:bg-red-700 text-white"
+							onClick={handleDelete}
+						>
+							<Trash2 className="w-4 h-4 mr-2" /> Remove Book
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+
+			{toast && <Toast message={toast} />}
+		</div>
+	);
+}
+
+// ─── Reservations Page ────────────────────────────────────────────────────────
+function ReservationsPage({ students }: { students: Student[] }) {
+	const [bookReservations, setBookReservations] =
+		useState<Reservation[]>(INITIAL_RESERVATIONS);
+	const [roomReservations, setRoomReservations] = useState<RoomReservation[]>(
+		INITIAL_ROOM_RESERVATIONS,
+	);
+	const [tab, setTab] = useState<"books" | "rooms">("books");
+	const [toast, setToast] = useState<string | null>(null);
+
+	// Room reservation edit state
+	const [editModal, setEditModal] = useState(false);
+	const [cancelModal, setCancelModal] = useState(false);
+	const [selectedRoom, setSelectedRoom] = useState<RoomReservation | null>(
+		null,
+	);
+	const [editForm, setEditForm] = useState({
+		date: "",
+		startTime: "",
+		endTime: "",
+		room: "",
+		purpose: "",
+	});
+
+	const showToast = (msg: string) => {
+		setToast(msg);
+		setTimeout(() => setToast(null), 3000);
+	};
+	const getStudent = (id: string) => students.find((s) => s.id === id);
+
+	const openRoomEdit = (r: RoomReservation) => {
+		setSelectedRoom(r);
+		setEditForm({
+			date: r.date,
+			startTime: r.startTime,
+			endTime: r.endTime,
+			room: r.room,
+			purpose: r.purpose,
+		});
+		setEditModal(true);
+	};
+	const openRoomCancel = (r: RoomReservation) => {
+		setSelectedRoom(r);
+		setCancelModal(true);
+	};
+
+	const handleRoomEdit = () => {
+		if (!selectedRoom) return;
+		setRoomReservations(
+			roomReservations.map((r) =>
+				r.id === selectedRoom.id ? { ...r, ...editForm } : r,
+			),
+		);
+		setEditModal(false);
+		showToast("Room reservation updated successfully");
+	};
+	const handleRoomCancel = () => {
+		if (!selectedRoom) return;
+		setRoomReservations(
+			roomReservations.map((r) =>
+				r.id === selectedRoom.id ? { ...r, status: "cancelled" } : r,
+			),
+		);
+		setCancelModal(false);
+		showToast(
+			`Room reservation for ${getStudent(selectedRoom.studentId)?.name} cancelled`,
+		);
+	};
+	const handleBookCancel = (id: string) => {
+		setBookReservations(
+			bookReservations.map((r) =>
+				r.id === id ? { ...r, status: "cancelled" } : r,
+			),
+		);
+		showToast("Book reservation cancelled");
+	};
+	const handleBookReady = (id: string) => {
+		setBookReservations(
+			bookReservations.map((r) =>
+				r.id === id ? { ...r, status: "ready" } : r,
+			),
+		);
+		showToast("Book marked as ready for pickup");
+	};
+
+	return (
+		<div className="space-y-4">
+			{/* Tab switcher */}
+			<div className="flex items-center gap-1 bg-muted p-1 rounded-lg w-fit">
+				<button
+					onClick={() => setTab("books")}
+					className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-colors ${tab === "books" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+				>
+					📚 Book Reservations
+				</button>
+				<button
+					onClick={() => setTab("rooms")}
+					className={`px-4 py-1.5 text-sm font-semibold rounded-md transition-colors ${tab === "rooms" ? "bg-background shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+				>
+					🚪 Room Reservations
+				</button>
+			</div>
+
+			{tab === "books" && (
+				<>
+					<div className="flex items-center gap-3">
+						<Badge
+							variant="outline"
+							className="text-xs text-amber-600 border-amber-200 bg-amber-50"
+						>
+							{
+								bookReservations.filter(
+									(r) => r.status === "pending",
+								).length
+							}{" "}
+							pending
+						</Badge>
+						<Badge
+							variant="outline"
+							className="text-xs text-emerald-600 border-emerald-200 bg-emerald-50"
+						>
+							{
+								bookReservations.filter(
+									(r) => r.status === "ready",
+								).length
+							}{" "}
+							ready for pickup
+						</Badge>
+					</div>
+					<Card className="border border-border shadow-none">
+						<Table>
+							<TableHeader>
+								<TableRow className="bg-muted/40">
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Student
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Book
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Request Date
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Pickup By
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Status
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Actions
+									</TableHead>
+								</TableRow>
+							</TableHeader>
+							<TableBody>
+								{bookReservations.map((r) => {
+									const st = getStudent(r.studentId);
+									return (
+										<TableRow
+											key={r.id}
+											className="hover:bg-muted/30"
+										>
+											<TableCell>
+												<div className="flex items-center gap-2.5">
+													<Avatar
+														initials={
+															st?.avatar ?? "??"
+														}
+														color="purple"
+													/>
+													<div>
+														<p className="text-sm font-semibold text-foreground">
+															{st?.name}
+														</p>
+														<p className="text-xs text-muted-foreground">
+															{st?.id}
+														</p>
+													</div>
+												</div>
+											</TableCell>
+											<TableCell className="text-sm text-muted-foreground max-w-[180px] truncate">
+												{r.book}
+											</TableCell>
+											<TableCell className="text-sm text-muted-foreground">
+												{r.requestDate}
+											</TableCell>
+											<TableCell className="text-sm font-medium">
+												{r.pickup}
+											</TableCell>
+											<TableCell>
+												<StatusBadge
+													status={r.status}
+												/>
+											</TableCell>
+											<TableCell>
+												<div className="flex gap-1.5">
+													{r.status === "pending" && (
+														<Button
+															size="sm"
+															variant="outline"
+															className="h-7 text-xs border-emerald-200 text-emerald-700 hover:bg-emerald-50"
+															onClick={() =>
+																handleBookReady(
+																	r.id,
+																)
+															}
+														>
+															Mark Ready
+														</Button>
+													)}
+													{r.status !==
+														"cancelled" && (
+														<Button
+															size="sm"
+															variant="outline"
+															className="h-7 text-xs border-red-200 text-red-600 hover:bg-red-50"
+															onClick={() =>
+																handleBookCancel(
+																	r.id,
+																)
+															}
+														>
+															<X className="w-3 h-3 mr-1" />
+															Cancel
+														</Button>
+													)}
+												</div>
+											</TableCell>
+										</TableRow>
+									);
+								})}
+							</TableBody>
+						</Table>
+					</Card>
+				</>
+			)}
+
+			{tab === "rooms" && (
+				<>
+					<div className="flex items-center gap-3">
+						<Badge
+							variant="outline"
+							className="text-xs text-blue-600 border-blue-200 bg-blue-50"
+						>
+							{
+								roomReservations.filter(
+									(r) => r.status === "confirmed",
+								).length
+							}{" "}
+							confirmed
+						</Badge>
+						<Badge
+							variant="outline"
+							className="text-xs text-amber-600 border-amber-200 bg-amber-50"
+						>
+							{
+								roomReservations.filter(
+									(r) => r.status === "pending",
+								).length
+							}{" "}
+							pending
+						</Badge>
+						<Badge
+							variant="outline"
+							className="text-xs text-red-600 border-red-200 bg-red-50"
+						>
+							{
+								roomReservations.filter(
+									(r) => r.status === "cancelled",
+								).length
+							}{" "}
+							cancelled
+						</Badge>
+					</div>
+					<Card className="border border-border shadow-none">
+						<Table>
+							<TableHeader>
+								<TableRow className="bg-muted/40">
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Student
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Room
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Date
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Time
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Purpose
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Status
+									</TableHead>
+									<TableHead className="text-xs font-semibold uppercase tracking-wide">
+										Actions
+									</TableHead>
+								</TableRow>
+							</TableHeader>
+							<TableBody>
+								{roomReservations.map((r) => {
+									const st = getStudent(r.studentId);
+									return (
+										<TableRow
+											key={r.id}
+											className="hover:bg-muted/30"
+										>
+											<TableCell>
+												<div className="flex items-center gap-2.5">
+													<Avatar
+														initials={
+															st?.avatar ?? "??"
+														}
+														color="green"
+													/>
+													<div>
+														<p className="text-sm font-semibold text-foreground">
+															{st?.name}
+														</p>
+														<p className="text-xs text-muted-foreground">
+															{st?.id}
+														</p>
+													</div>
+												</div>
+											</TableCell>
+											<TableCell>
+												<div className="flex items-center gap-1.5">
+													<Layers className="w-3.5 h-3.5 text-muted-foreground" />
+													<span className="text-sm font-medium">
+														{r.room}
+													</span>
+												</div>
+											</TableCell>
+											<TableCell className="text-sm text-muted-foreground">
+												{r.date}
+											</TableCell>
+											<TableCell className="text-sm font-medium">
+												{r.startTime} – {r.endTime}
+											</TableCell>
+											<TableCell className="text-xs text-muted-foreground max-w-[150px] truncate">
+												{r.purpose}
+											</TableCell>
+											<TableCell>
+												<StatusBadge
+													status={r.status}
+												/>
+											</TableCell>
+											<TableCell>
+												<div className="flex gap-1.5">
+													{r.status !==
+														"cancelled" && (
+														<>
+															<Button
+																size="sm"
+																variant="outline"
+																className="h-7 w-7 p-0 border-blue-200 text-blue-700 hover:bg-blue-50"
+																onClick={() =>
+																	openRoomEdit(
+																		r,
+																	)
+																}
+															>
+																<Pencil className="w-3.5 h-3.5" />
+															</Button>
+															<Button
+																size="sm"
+																variant="outline"
+																className="h-7 text-xs border-red-200 text-red-600 hover:bg-red-50"
+																onClick={() =>
+																	openRoomCancel(
+																		r,
+																	)
+																}
+															>
+																<X className="w-3 h-3 mr-1" />
+																Cancel
+															</Button>
+														</>
+													)}
+												</div>
+											</TableCell>
+										</TableRow>
+									);
+								})}
+							</TableBody>
+						</Table>
+					</Card>
+				</>
+			)}
+
+			{/* Edit Room Reservation Modal */}
+			<Dialog
+				open={editModal}
+				onOpenChange={(o) => !o && setEditModal(false)}
+			>
+				<DialogContent className="sm:max-w-lg">
+					<DialogHeader>
+						<DialogTitle className="flex items-center gap-2">
+							<Pencil className="w-4 h-4 text-blue-600" /> Edit
+							Room Reservation
+						</DialogTitle>
+					</DialogHeader>
+					{selectedRoom && (
+						<div className="space-y-4">
+							<div className="rounded-lg bg-blue-50 border border-blue-200 p-3">
+								<p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-0.5">
+									Student
+								</p>
+								<p className="text-sm font-semibold text-foreground">
+									{getStudent(selectedRoom.studentId)?.name}
+								</p>
+							</div>
+							<div className="space-y-1.5">
+								<Label className="text-xs font-semibold text-muted-foreground">
+									Room
+								</Label>
+								<Select
+									value={editForm.room}
+									onValueChange={(v) =>
+										setEditForm({ ...editForm, room: v })
+									}
+								>
+									<SelectTrigger className="h-9">
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										{ROOMS.map((rm) => (
+											<SelectItem key={rm} value={rm}>
+												{rm}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</div>
+							<div className="space-y-1.5">
+								<Label className="text-xs font-semibold text-muted-foreground">
+									Date
+								</Label>
+								<Input
+									type="date"
+									value={editForm.date}
+									onChange={(e) =>
+										setEditForm({
+											...editForm,
+											date: e.target.value,
+										})
+									}
+									className="h-9"
+								/>
+							</div>
+							<div className="grid grid-cols-2 gap-3">
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground">
+										Start Time
+									</Label>
+									<Input
+										type="time"
+										value={editForm.startTime}
+										onChange={(e) =>
+											setEditForm({
+												...editForm,
+												startTime: e.target.value,
+											})
+										}
+										className="h-9"
+									/>
+								</div>
+								<div className="space-y-1.5">
+									<Label className="text-xs font-semibold text-muted-foreground">
+										End Time
+									</Label>
+									<Input
+										type="time"
+										value={editForm.endTime}
+										onChange={(e) =>
+											setEditForm({
+												...editForm,
+												endTime: e.target.value,
+											})
+										}
+										className="h-9"
+									/>
+								</div>
+							</div>
+							<div className="space-y-1.5">
+								<Label className="text-xs font-semibold text-muted-foreground">
+									Purpose
+								</Label>
+								<Textarea
+									value={editForm.purpose}
+									onChange={(e) =>
+										setEditForm({
+											...editForm,
+											purpose: e.target.value,
+										})
+									}
+									rows={2}
+									className="resize-none text-sm"
+								/>
+							</div>
+						</div>
+					)}
+					<DialogFooter className="gap-2">
+						<Button
+							variant="outline"
+							onClick={() => setEditModal(false)}
+						>
+							Cancel
+						</Button>
+						<Button
+							className="bg-blue-600 hover:bg-blue-700 text-white"
+							onClick={handleRoomEdit}
+						>
+							Save Changes
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+
+			{/* Cancel Room Reservation Modal */}
+			<Dialog
+				open={cancelModal}
+				onOpenChange={(o) => !o && setCancelModal(false)}
+			>
+				<DialogContent className="sm:max-w-md">
+					<DialogHeader>
+						<DialogTitle className="flex items-center gap-2">
+							<X className="w-5 h-5 text-red-500" /> Cancel Room
+							Reservation
+						</DialogTitle>
+					</DialogHeader>
+					{selectedRoom && (
+						<div className="space-y-3">
+							<div className="rounded-lg bg-red-50 border border-red-200 p-3">
+								<p className="text-sm font-semibold text-red-800">
+									{selectedRoom.room}
+								</p>
+								<p className="text-xs text-red-600 mt-0.5">
+									{getStudent(selectedRoom.studentId)?.name} ·{" "}
+									{selectedRoom.date} ·{" "}
+									{selectedRoom.startTime}–
+									{selectedRoom.endTime}
+								</p>
+								<p className="text-xs text-red-500 mt-0.5">
+									{selectedRoom.purpose}
+								</p>
+							</div>
+							<p className="text-sm text-muted-foreground">
+								This will cancel the room reservation. The
+								student will need to create a new reservation.
+							</p>
+						</div>
+					)}
+					<DialogFooter className="gap-2">
+						<Button
+							variant="outline"
+							onClick={() => setCancelModal(false)}
+						>
+							Keep Reservation
+						</Button>
+						<Button
+							className="bg-red-600 hover:bg-red-700 text-white"
+							onClick={handleRoomCancel}
+						>
+							<X className="w-4 h-4 mr-2" /> Yes, Cancel
+						</Button>
+					</DialogFooter>
+				</DialogContent>
+			</Dialog>
+
+			{toast && <Toast message={toast} />}
 		</div>
 	);
 }
@@ -966,7 +2166,6 @@ function FinesPage({
 					</Card>
 				))}
 			</div>
-
 			<Card className="border border-border shadow-none">
 				<CardHeader className="pb-2">
 					<CardTitle className="text-sm font-semibold">
@@ -1098,8 +2297,6 @@ function FinesPage({
 					</TableBody>
 				</Table>
 			</Card>
-
-			{/* Fine Modal */}
 			<Dialog open={fineModal} onOpenChange={setFineModal}>
 				<DialogContent className="sm:max-w-md">
 					<DialogHeader>
@@ -1171,8 +2368,6 @@ function FinesPage({
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>
-
-			{/* Notify Modal */}
 			<Dialog open={notifyModal} onOpenChange={setNotifyModal}>
 				<DialogContent className="sm:max-w-lg">
 					<DialogHeader>
@@ -1217,12 +2412,7 @@ function FinesPage({
 					</DialogFooter>
 				</DialogContent>
 			</Dialog>
-
-			{toast && (
-				<div className="fixed bottom-6 right-6 bg-gray-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg z-50 animate-in slide-in-from-bottom-2">
-					{toast}
-				</div>
-			)}
+			{toast && <Toast message={toast} />}
 		</div>
 	);
 }
@@ -1291,7 +2481,6 @@ function ReportsPage() {
 					);
 				})}
 			</div>
-
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 				<Card className="border border-border shadow-none">
 					<CardHeader className="pb-2">
@@ -1314,7 +2503,6 @@ function ReportsPage() {
 					</CardContent>
 				</Card>
 			</div>
-
 			<Card className="border border-border shadow-none">
 				<CardHeader className="pb-2">
 					<CardTitle className="text-sm font-semibold">
@@ -1394,7 +2582,7 @@ function ReportsPage() {
 	);
 }
 
-// ─── Page titles ──────────────────────────────────────────────────────────────
+// ─── Page Meta ────────────────────────────────────────────────────────────────
 const PAGE_META: Record<NavPage, { title: string; desc: string }> = {
 	dashboard: {
 		title: "Dashboard",
@@ -1403,16 +2591,19 @@ const PAGE_META: Record<NavPage, { title: string; desc: string }> = {
 	students: { title: "Students", desc: "Manage student borrowing records" },
 	reservations: {
 		title: "Reservations",
-		desc: "Book holds and pickup queue",
+		desc: "Book holds, room bookings & pickup queue",
 	},
 	fines: { title: "Fine Management", desc: "Overdue items and penalty fees" },
 	reports: {
 		title: "Usage Reports",
 		desc: "Checkout trends and room utilization",
 	},
+	books: {
+		title: "Book Catalog",
+		desc: "Manage the library's book inventory",
+	},
 };
 
-// ... (rest of the types and seed data remain the same)
 import Cookie from "js-cookie";
 
 // ─── Root ─────────────────────────────────────────────────────────────────────
@@ -1426,7 +2617,6 @@ export default function LibrarianDashboard() {
 	).length;
 
 	const handleLogout = () => {
-		// Navigate to '/' - using window.location for a full page navigation
 		Cookie.remove("name");
 		Cookie.remove("token");
 		Cookie.remove("userId");
@@ -1441,11 +2631,13 @@ export default function LibrarianDashboard() {
 	}[] = [
 		{ key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
 		{ key: "students", label: "Students", icon: Users },
+		{ key: "books", label: "Book Catalog", icon: BookPlus },
 		{
 			key: "reservations",
 			label: "Reservations",
 			icon: Calendar,
-			badge: RESERVATIONS.filter((r) => r.status === "pending").length,
+			badge: INITIAL_RESERVATIONS.filter((r) => r.status === "pending")
+				.length,
 		},
 		{
 			key: "fines",
@@ -1457,7 +2649,6 @@ export default function LibrarianDashboard() {
 	];
 
 	const meta = PAGE_META[page];
-
 	const nameOfLibrarian = Cookie.get("name");
 
 	return (
@@ -1560,7 +2751,6 @@ export default function LibrarianDashboard() {
 				</Sidebar>
 
 				<SidebarInset>
-					{/* Top header bar */}
 					<header className="flex h-14 items-center gap-3 border-b border-border px-4 sticky top-0 bg-background z-10">
 						<SidebarTrigger className="-ml-1" />
 						<Separator orientation="vertical" className="h-4" />
@@ -1584,7 +2774,6 @@ export default function LibrarianDashboard() {
 						</Button>
 					</header>
 
-					{/* Page content */}
 					<div className="p-6">
 						<div className="mb-5">
 							<h1 className="text-xl font-bold text-foreground tracking-tight">
@@ -1596,11 +2785,12 @@ export default function LibrarianDashboard() {
 						</div>
 
 						{page === "dashboard" && (
-							<DashboardPage loans={loans} students={STUDENTS} />
+							<DashboardPage loans={loans} />
 						)}
 						{page === "students" && (
 							<StudentsPage loans={loans} students={STUDENTS} />
 						)}
+						{page === "books" && <BooksPage />}
 						{page === "reservations" && (
 							<ReservationsPage students={STUDENTS} />
 						)}
@@ -1615,12 +2805,11 @@ export default function LibrarianDashboard() {
 					</div>
 				</SidebarInset>
 
-				{/* Logout Confirmation Dialog */}
 				<Dialog open={logoutModal} onOpenChange={setLogoutModal}>
 					<DialogContent className="sm:max-w-md">
 						<DialogHeader>
 							<DialogTitle className="flex items-center gap-2">
-								<LogOut className="w-5 h-5 text-red-500" />
+								<LogOut className="w-5 h-5 text-red-500" />{" "}
 								Confirm Logout
 							</DialogTitle>
 						</DialogHeader>
@@ -1648,8 +2837,7 @@ export default function LibrarianDashboard() {
 								onClick={handleLogout}
 								className="flex-1 bg-red-600 hover:bg-red-700 text-white"
 							>
-								<LogOut className="w-4 h-4 mr-2" />
-								Yes, Logout
+								<LogOut className="w-4 h-4 mr-2" /> Yes, Logout
 							</Button>
 						</DialogFooter>
 					</DialogContent>

@@ -1,27 +1,22 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import {
 	BookOpen,
 	Users,
 	AlertTriangle,
 	DollarSign,
-	TrendingUp,
-	TrendingDown,
 	Download,
 	RefreshCw,
 	Calendar,
-	ChevronDown,
-	BarChart3,
-	BookMarked,
-	Clock,
+	
 	Layers,
 	ArrowUpRight,
 	ArrowDownRight,
 	FileText,
 	Printer,
 	LogOut,
-	User,
+	
 	CircleAlert,
 	LogIn,
 } from "lucide-react";
@@ -74,8 +69,6 @@ import {
 	XAxis,
 	YAxis,
 	CartesianGrid,
-	RadialBarChart,
-	RadialBar,
 } from "recharts";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
